@@ -1,0 +1,25 @@
+:host {
+	box-sizing: border-box;
+	display: block;
+	margin: 0 auto;
+	max-width: 72rem;
+	padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+	width: 100%;
+}
+
+h2 {
+	color: #17324d;
+	font-size: clamp(1.8rem, 5vw, 3rem);
+	line-height: 1.1;
+	margin: 0;
+}
+
+p {
+	border-left: 4px solid #f0cf78;
+	color: #52606d;
+	font-size: 1.05rem;
+	line-height: 1.6;
+	margin: 1rem 0 0;
+	max-width: 34rem;
+	padding-left: 1rem;
+}

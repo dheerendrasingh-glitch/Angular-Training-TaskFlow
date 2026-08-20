@@ -1,0 +1,21 @@
+footer {
+	background: #17324d;
+	border-top: 1px solid #315a78;
+	color: #dbeaf6;
+	margin-top: 3rem;
+	padding: 1.25rem clamp(1rem, 4vw, 3rem);
+	text-align: center;
+}
+
+p {
+	font-size: 0.85rem;
+	letter-spacing: 0.03em;
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+	footer {
+		margin-top: 2rem;
+		padding: 1rem;
+	}
+}

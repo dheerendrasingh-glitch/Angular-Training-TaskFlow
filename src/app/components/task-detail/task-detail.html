@@ -1,0 +1,62 @@
+<section class="detail-page">
+  @if (loading()) {
+
+    <p class="state-message">Loading task...</p>
+
+  } @else if (error()) {
+
+    <p class="state-message error-message">{{ error() }}</p>
+
+  } @else if (task()) {
+
+    <article class="detail-card" [class.completed]="task()!.completed">
+      <div class="detail-heading">
+        <span class="eyebrow">Task details</span>
+        <h2>{{ task()!.title | titlecase }}</h2>
+      </div>
+
+      <p class="description">{{ task()!.description }}</p>
+
+      <dl class="task-facts">
+        <div>
+          <dt>Priority</dt>
+          <dd>
+            @switch (task()!.priority) {
+              @case ('low') {
+                <span class="priority-badge priority-low">{{ task()!.priority | priorityLabel }}</span>
+                <span class="priority-hint">Can wait</span>
+              }
+              @case ('medium') {
+                <span class="priority-badge priority-medium">{{ task()!.priority | priorityLabel }}</span>
+                <span class="priority-hint">Plan soon</span>
+              }
+              @case ('high') {
+                <span class="priority-badge priority-high">{{ task()!.priority | priorityLabel }}</span>
+                <span class="priority-hint">Needs attention</span>
+              }
+            }
+          </dd>
+        </div>
+
+        <div>
+          <dt>Due date</dt>
+          <dd>{{ task()!.dueDate | date:'mediumDate' }}</dd>
+        </div>
+
+        <div>
+          <dt>Status</dt>
+          <dd>
+            <span class="status" [class.status-complete]="task()!.completed">
+              {{ task()!.completed ? 'Completed' : 'Pending' }}
+            </span>
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+  } @else {
+
+    <p class="state-message">Task not found.</p>
+
+  }
+</section>

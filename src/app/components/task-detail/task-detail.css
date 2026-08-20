@@ -1,0 +1,145 @@
+:host {
+	display: block;
+}
+
+.detail-page {
+	box-sizing: border-box;
+	margin: 0 auto;
+	max-width: 72rem;
+	padding: 2rem clamp(1rem, 5vw, 3rem) 3rem;
+	width: 100%;
+}
+
+.detail-card {
+	background: #ffffff;
+	border: 1px solid #d9e2e9;
+	border-radius: 0.65rem;
+	box-shadow: 0 8px 24px rgba(23, 50, 77, 0.1);
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.detail-card.completed {
+	background: #f3f7f9;
+}
+
+.detail-heading {
+	border-bottom: 1px solid #e5ebef;
+	padding-bottom: 1.25rem;
+}
+
+.eyebrow {
+	color: #68737d;
+	display: block;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	margin-bottom: 0.5rem;
+	text-transform: uppercase;
+}
+
+h2 {
+	color: #17324d;
+	font-size: clamp(1.6rem, 4vw, 2.5rem);
+	line-height: 1.15;
+	margin: 0;
+}
+
+.description {
+	color: #40515e;
+	font-size: 1.05rem;
+	line-height: 1.7;
+	margin: 1.5rem 0 2rem;
+	max-width: 48rem;
+}
+
+.task-facts {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 0;
+}
+
+.task-facts > div {
+	background: #f7fafb;
+	border: 1px solid #e5ebef;
+	border-radius: 0.45rem;
+	padding: 0.9rem;
+}
+
+dt {
+	color: #68737d;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+dd {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0.6rem 0 0;
+}
+
+.priority-badge,
+.status {
+	border: 1px solid transparent;
+	border-radius: 999px;
+	display: inline-flex;
+	font-size: 0.8rem;
+	font-weight: 700;
+	line-height: 1;
+	padding: 0.4rem 0.7rem;
+}
+
+.priority-low {
+	background: #e8f5ed;
+	border-color: #a8d5b8;
+	color: #21613a;
+}
+
+.priority-medium {
+	background: #fff4d6;
+	border-color: #f0cf78;
+	color: #805b00;
+}
+
+.priority-high {
+	background: #fde8e7;
+	border-color: #efaaa6;
+	color: #a12a24;
+}
+
+.priority-hint {
+	color: #68737d;
+	font-size: 0.8rem;
+	font-style: italic;
+}
+
+.status {
+	background: #eef1f3;
+	border-color: #cbd5dc;
+	color: #52606d;
+}
+
+.status-complete {
+	background: #e8f5ed;
+	border-color: #a8d5b8;
+	color: #21613a;
+}
+
+.state-message {
+	color: #52606d;
+	padding: 2rem 0;
+}
+
+.error-message {
+	color: #a12a24;
+}
+
+@media (max-width: 640px) {
+	.task-facts {
+		grid-template-columns: 1fr;
+	}
+}

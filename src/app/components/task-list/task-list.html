@@ -1,0 +1,49 @@
+
+@if (loading()) {
+
+    <p>Loading tasks...</p>
+
+} @else if (error()) {
+
+    <p>{{ error() }}</p>
+
+} @else {
+
+    <h2>Tasks (Completed: {{ completedCount() }})</h2>
+
+    @for (task of tasks(); track task.id) {
+        <article class="task-card" [class.completed]="task.completed">
+            <h3>
+                <a [routerLink]="['/tasks', task.id]">
+                    {{ task.title | titlecase }}
+                </a>
+            </h3>
+            <div class="task-meta">
+                <span class="meta-label">Priority</span>
+                @switch(task.priority) {
+                    @case('low') {
+                        <span class="priority-badge priority-low">{{ task.priority | priorityLabel }}</span>
+                        <span class="priority-hint">Can wait</span>
+                    }
+                    @case('medium') {
+                        <span class="priority-badge priority-medium">{{ task.priority | priorityLabel }}</span>
+                        <span class="priority-hint">Plan soon</span>
+                    }
+                    @case('high') {
+                        <span class="priority-badge priority-high">{{ task.priority | priorityLabel }}</span>
+                        <span class="priority-hint">Needs attention</span>
+                    }
+                }
+            </div>
+            <p>{{ task.description }}</p>
+            <p>Due: {{ task.dueDate | date:'mediumDate' }}</p>
+            <div class="task-actions">
+                <button type="button" (click)="toggleTask(task.id)">
+                    {{ task.completed ? 'Mark Incomplete' : 'Mark Completed' }}
+                </button>
+            </div>
+        </article>
+    } @empty {
+        <p>No tasks available.</p>
+    }
+}

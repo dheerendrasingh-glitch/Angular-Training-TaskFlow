@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "data": [
+    { "id": "1", "title": "Assignment-1", "description": "complete Part-1 assignment of Angular", "priority": "low", "completed": true, "dueDate": "2026-08-20" },
+    { "id": "2", "title": "Assignment-2", "description": "complete Part-2 assignment of Angular", "priority": "medium", "completed": true, "dueDate": "2026-08-21" },
+    { "id": "3", "title": "Assignment-3", "description": "complete Part-3 assignment of Angular", "priority": "high", "completed": false, "dueDate": "2026-08-22" },
+    { "id": "4", "title": "Assignment-4", "description": "complete Part-4 assignment of Angular", "priority": "low", "completed": true, "dueDate": "2026-08-23" },
+    { "id": "5", "title": "Assignment-5", "description": "complete Part-5 assignment of Angular", "priority": "low", "completed": false, "dueDate": "2026-08-24" },
+    { "id": "6", "title": "Assignment-6", "description": "complete Part-6 assignment of Angular", "priority": "high", "completed": true, "dueDate": "2026-08-25" }
+  ]
+}
